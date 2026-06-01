@@ -1,0 +1,7 @@
+streamlit
+langgraph
+langchain
+langchain-community
+langchain-core
+langchain-groq
+langgraph-cli[inmem]
