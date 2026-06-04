@@ -24,8 +24,7 @@ if submit_button:
 
     # Define execution order
     workflow.set_entry_point("generate_problem")  
-    workflow.add_edge("generate_problem","generate_frame")
-    workflow.add_edge("generate_problem","generate_frame")
+    workflow.add_edge("generate_problem", "generate_frame")
     workflow.add_edge("generate_frame", "generate_bolg")
     workflow.add_edge("generate_bolg", END)
    
