@@ -316,7 +316,9 @@ def generate_blog(state: BlogState):
     blog_content = ""
 
     for section, content in chunks.items():
-        while True:  # Loop until the user approves the generated content
+        attempts = 0
+        while attempts < 3:  # Guard against infinite regeneration loops
+            attempts += 1
             system_message = blog_prompt3.format(
                 section_title=section,
                 existing_content=content,
@@ -332,7 +334,9 @@ def generate_blog(state: BlogState):
                 blog_content += generated_content + "\n"
                 break  # Move to the next chunk
             else:
-                print(f"Regenerating content for section: {section}...\n")
+                print(f"Regenerating content for section: {section} (attempt {attempts})...\n")
+        else:
+            blog_content += generated_content + "\n"
 
     return {"blog_info": blog_content}
 def human_feedback(state: BlogState):
