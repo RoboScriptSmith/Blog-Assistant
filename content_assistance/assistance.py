@@ -1,4 +1,4 @@
-from content_assistance.utils.nodes import generate_frame,generate_problem,initiate_all_interviews,human_feedback,generate_bolg
+from content_assistance.utils.nodes import generate_frame,generate_problem,initiate_all_interviews,human_feedback,generate_blog
 from content_assistance.utils.states import BlogState
 from langgraph.graph import StateGraph,END
 

@@ -262,7 +262,7 @@ def split_into_chunks(text):
 
     return chunks
 
-def generate_bolg(state:BlogState):
+def generate_blog(state: BlogState):
     text = state.get("frame", "")
     keywords = state.get("keywords", "")
     problem = state.get("problem", "")
