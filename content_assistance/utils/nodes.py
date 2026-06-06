@@ -258,7 +258,10 @@ def split_into_chunks(text):
     sections = re.split(pattern, text)[1:]  # Remove leading empty split
 
     # Create dictionary to store sections
-    chunks = {headings[i]: sections[i * 4 + 3].strip() for i in range(len(headings))}
+    if headings:
+        return {headings[i]: sections[i * 4 + 3].strip() for i in range(len(headings))}
+    md_headings = re.findall(r"^##\s+(.+)$", text, flags=re.MULTILINE)
+    return {h.strip(): "" for h in md_headings}
 
     return chunks
 
