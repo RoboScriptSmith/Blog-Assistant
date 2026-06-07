@@ -1,7 +1,7 @@
 
 import streamlit as st
-from utils.nodes import generate_frame,generate_problem,generate_blog
-from utils.states import BlogState
+from content_assistance.utils.nodes import generate_frame, generate_problem, generate_blog
+from content_assistance.utils.states import BlogState
 from langgraph.graph import StateGraph,END
 from langgraph.checkpoint.memory import MemorySaver
 
