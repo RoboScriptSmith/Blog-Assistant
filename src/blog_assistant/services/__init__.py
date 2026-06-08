@@ -1,0 +1,1 @@
+"""Blog-Assistant package module."""
