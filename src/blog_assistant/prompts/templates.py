@@ -38,4 +38,5 @@ Writing guidelines:
 - Write {section_word_target} words in clear, active voice.
 - Start directly with the section body (use `###` subheadings or bullet lists where helpful).
 - Prefer concrete engineering trade-offs, examples, and tables over generic statements.
+- Avoid repetitive introductory filler; keep transitions crisp.
 """
