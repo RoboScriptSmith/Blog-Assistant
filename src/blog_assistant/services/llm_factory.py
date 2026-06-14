@@ -16,6 +16,13 @@ class LLMFactory:
         """Return a cached ChatGroq client, validating credentials first."""
         if self._client is not None:
             return self._client
+
+    def invoke_text(self, messages: list) -> str:
+        """Invoke the configured LLM and return stripped string content."""
+        client = self.get_client()
+        response = client.invoke(messages)
+        content = getattr(response, "content", "")
+        return str(content).strip()
         if not self.settings.groq_api_key:
             raise MissingCredentialsError("GROQ_API_KEY")
         from langchain_groq import ChatGroq
