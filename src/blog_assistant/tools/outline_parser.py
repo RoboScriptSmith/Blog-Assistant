@@ -1,7 +1,7 @@
 """Outline parser supporting Roman numeral and Markdown heading structures."""
 
 import re
-from typing import Dict
+from typing import Dict, List
 from src.blog_assistant.schemas.state import OutlineSection
 
 ROMAN_HEADING_RE = re.compile(r"^((?:X{0,3})(?:IX|IV|V?I{0,3}))\.\s+(.+)$", re.MULTILINE)
@@ -49,3 +49,23 @@ def parse_markdown_outline(text: str) -> Dict[str, str]:
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
         sections[title] = text[start:end].strip()
     return sections
+
+
+
+def clean_section_title(title: str) -> str:
+    """Normalize whitespace and strip markdown bold/hash decorators."""
+    cleaned = re.sub(r"^[#\s]+", "", title or "").strip()
+    cleaned = cleaned.strip("*").strip()
+    return re.sub(r"\s+", " ", cleaned)
+
+
+def parse_outline(text: str) -> Dict[str, str]:
+    """Parse outline headings automatically (Markdown H2 -> Roman -> Numbered)."""
+    if not text or not text.strip():
+        return {}
+    raw = (
+        parse_markdown_outline(text)
+        or parse_roman_outline(text)
+        or parse_numbered_outline(text)
+    )
+    return {clean_section_title(k): v for k, v in raw.items() if clean_section_title(k)}
