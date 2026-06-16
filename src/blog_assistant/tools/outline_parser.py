@@ -69,3 +69,18 @@ def parse_outline(text: str) -> Dict[str, str]:
         or parse_numbered_outline(text)
     )
     return {clean_section_title(k): v for k, v in raw.items() if clean_section_title(k)}
+
+
+
+def extract_outline_sections(text: str) -> List[OutlineSection]:
+    """Return ordered OutlineSection objects with extracted bullet subsections."""
+    parsed = parse_outline(text)
+    result: List[OutlineSection] = []
+    for idx, (title, body) in enumerate(parsed.items(), start=1):
+        subsections = [
+            line.lstrip("-* ").strip()
+            for line in body.splitlines()
+            if line.strip().startswith(("-", "*"))
+        ]
+        result.append(OutlineSection(index=idx, title=title, notes=body, subsections=subsections))
+    return result
