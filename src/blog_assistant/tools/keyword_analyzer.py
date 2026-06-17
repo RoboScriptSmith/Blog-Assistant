@@ -47,3 +47,16 @@ def analyze_keyword_density(
         "keyword_densities": densities,
         "in_target_range": in_range,
     }
+
+
+
+def count_headings_with_keywords(text: str, keywords: List[str]) -> int:
+    """Count how many Markdown headings include at least one target keyword."""
+    headings = re.findall(r"^#{1,3}\s+(.+)$", text or "", flags=re.MULTILINE)
+    clean_kws = [k.strip().lower() for k in keywords if k.strip()]
+    hits = 0
+    for h in headings:
+        h_low = h.lower()
+        if any(kw in h_low for kw in clean_kws):
+            hits += 1
+    return hits
