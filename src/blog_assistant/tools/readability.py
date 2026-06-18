@@ -35,3 +35,17 @@ def count_syllables(word: str) -> int:
     clean = re.sub(r"^y", "", clean)
     vowels = re.findall(r"[aeiouy]{1,2}", clean)
     return max(1, len(vowels))
+
+
+
+def flesch_reading_ease(text: str) -> float:
+    """Compute Flesch Reading Ease score (0-100 scale)."""
+    words = re.findall(r"[A-Za-z]+", text or "")
+    sentences = count_sentences(text)
+    if not words or sentences == 0:
+        return 0.0
+    total_syllables = sum(count_syllables(w) for w in words)
+    asl = len(words) / sentences
+    asw = total_syllables / len(words)
+    score = 206.835 - (1.015 * asl) - (84.6 * asw)
+    return round(max(0.0, min(100.0, score)), 2)
