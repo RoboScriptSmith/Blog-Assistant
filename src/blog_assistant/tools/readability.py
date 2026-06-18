@@ -21,3 +21,17 @@ def estimate_reading_time_minutes(word_count: int, wpm: int = 200) -> int:
     if word_count <= 0:
         return 0
     return max(1, math.ceil(word_count / max(1, wpm)))
+
+
+
+def count_syllables(word: str) -> int:
+    """Approximate English syllable count for a single word."""
+    clean = re.sub(r"[^a-z]", "", (word or "").lower())
+    if not clean:
+        return 0
+    if len(clean) <= 3:
+        return 1
+    clean = re.sub(r"(?:[^laeiouy]es|ed|[^laeiouy]e)$", "", clean)
+    clean = re.sub(r"^y", "", clean)
+    vowels = re.findall(r"[aeiouy]{1,2}", clean)
+    return max(1, len(vowels))
