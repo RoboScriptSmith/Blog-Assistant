@@ -17,7 +17,7 @@ def count_keywords(text: str, keywords: List[str]) -> Dict[str, int]:
         clean = kw.strip().lower()
         if not clean:
             continue
-        pattern = re.compile(rf"\b{re.escape(clean)}\b")
+        pattern = re.compile(rf"(?<!\w){re.escape(clean)}(?!\w)")
         counts[kw.strip()] = len(pattern.findall(lowered))
     return counts
 
