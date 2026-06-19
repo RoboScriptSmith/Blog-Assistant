@@ -12,7 +12,7 @@ def count_words(text: str) -> int:
 
 def count_sentences(text: str) -> int:
     """Count non-empty sentences split by terminal punctuation."""
-    parts = [s.strip() for s in re.split(r"[.!?]+", text or "") if s.strip()]
+    parts = [s.strip() for s in re.split(r"[.!?]+", text or "") if re.search(r"[A-Za-z0-9]", s)]
     return len(parts)
 
 
