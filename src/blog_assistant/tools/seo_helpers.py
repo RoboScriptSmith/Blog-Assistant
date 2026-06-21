@@ -26,3 +26,18 @@ def generate_meta_description(markdown_text: str, max_chars: int = 155) -> str:
         return plain
     trimmed = plain[: max_chars - 3].rsplit(" ", 1)[0].rstrip(" ,;:-")
     return f"{trimmed}..." 
+
+
+
+def suggest_tags(keywords: List[str], limit: int = 5) -> List[str]:
+    """Normalize unique lowercase tags from a keyword list."""
+    seen = set()
+    tags: List[str] = []
+    for kw in keywords:
+        norm = re.sub(r"\s+", "-", kw.strip().lower())
+        if norm and norm not in seen:
+            seen.add(norm)
+            tags.append(norm)
+        if len(tags) >= limit:
+            break
+    return tags
