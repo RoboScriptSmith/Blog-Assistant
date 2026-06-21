@@ -22,4 +22,7 @@ def generate_meta_description(markdown_text: str, max_chars: int = 155) -> str:
     ]
     plain = re.sub(r"[*_`\[\]()]+", "", " ".join(lines))
     plain = re.sub(r"\s+", " ", plain).strip()
-    return plain[:max_chars]
+    if len(plain) <= max_chars:
+        return plain
+    trimmed = plain[: max_chars - 3].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return f"{trimmed}..." 
