@@ -10,6 +10,7 @@ from src.blog_assistant.tools.outline_parser import (
     extract_outline_sections,
     parse_outline,
 )
+from src.blog_assistant.tools.seo_helpers import generate_meta_description, slugify, suggest_tags
 from src.blog_assistant.tools.readability import (
     analyze_readability,
     count_words,
@@ -27,5 +28,8 @@ __all__ = [
     "estimate_reading_time_minutes",
     "extract_outline_sections",
     "flesch_reading_ease",
+    "generate_meta_description",
     "parse_outline",
+    "slugify",
+    "suggest_tags",
 ]
