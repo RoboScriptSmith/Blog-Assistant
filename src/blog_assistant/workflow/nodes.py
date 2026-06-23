@@ -32,3 +32,25 @@ def generate_problem(state: BlogState, llm_factory: Optional[LLMFactory] = None)
     prompt = PROBLEM_STATEMENT_PROMPT.format(topic=topic)
     problem = _get_llm(llm_factory).invoke_text([SystemMessage(content=prompt)])
     return {"problem": problem}
+
+
+
+def generate_outline(state: BlogState, llm_factory: Optional[LLMFactory] = None) -> Dict[str, Any]:
+    """Generate a structured Table of Contents tailored to audience and tone."""
+    topic = (state.get("topic") or "").strip()
+    if not topic:
+        raise InvalidInputError("Topic must not be empty.")
+    preset = get_tone_preset(state.get("tone", "technical"))
+    audience = state.get("audience") or preset.audience
+    prompt = OUTLINE_PROMPT.format(
+        topic=topic,
+        audience=audience,
+        tone=preset.tone_instruction,
+        keywords=state.get("keywords", ""),
+        problem=state.get("problem", ""),
+    )
+    outline_text = _get_llm(llm_factory).invoke_text(
+        [SystemMessage(content=prompt), HumanMessage(content=topic)]
+    )
+    parsed = parse_outline(outline_text)
+    return {"frame": outline_text, "sections": parsed}
