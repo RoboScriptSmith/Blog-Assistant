@@ -54,3 +54,37 @@ def generate_outline(state: BlogState, llm_factory: Optional[LLMFactory] = None)
     )
     parsed = parse_outline(outline_text)
     return {"frame": outline_text, "sections": parsed}
+
+
+
+def generate_blog(state: BlogState, llm_factory: Optional[LLMFactory] = None) -> Dict[str, Any]:
+    """Draft each parsed outline section sequentially."""
+    frame = state.get("frame", "")
+    sections = state.get("sections") or parse_outline(frame)
+    if not sections:
+        sections = {state.get("topic", "Overview"): ""}
+
+    settings = get_settings()
+    preset = get_tone_preset(state.get("tone", "technical"))
+    audience = state.get("audience") or preset.audience
+    target_total = state.get("target_word_count") or preset.default_word_count
+    per_section = max(120, target_total // max(1, len(sections)))
+    brand_ctx = ContextLoader(settings.brand_context_path).load(max_chars=1200)
+
+    client = _get_llm(llm_factory)
+    drafted_parts = []
+    for title, notes in sections.items():
+        prompt = SECTION_DRAFT_PROMPT.format(
+            section_title=title,
+            existing_content=notes or "None",
+            problem=state.get("problem", ""),
+            audience=audience,
+            tone=preset.tone_instruction,
+            keywords=state.get("keywords", ""),
+            brand_context=brand_ctx or "General engineering best practices",
+            section_word_target=per_section,
+        )
+        body = client.invoke_text([SystemMessage(content=prompt)])
+        drafted_parts.append(f"## {title}\n\n{body}")
+
+    return {"blog_info": "\n\n".join(drafted_parts)}
