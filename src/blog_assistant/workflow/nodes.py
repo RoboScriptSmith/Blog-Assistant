@@ -88,3 +88,16 @@ def generate_blog(state: BlogState, llm_factory: Optional[LLMFactory] = None) ->
         drafted_parts.append(f"## {title}\n\n{body}")
 
     return {"blog_info": "\n\n".join(drafted_parts)}
+
+
+
+def quality_review(state: BlogState) -> Dict[str, Any]:
+    """Evaluate SEO keyword density and readability on the generated draft."""
+    content = state.get("final_markdown") or state.get("blog_info", "")
+    raw_kws = [k.strip() for k in (state.get("keywords") or "").split(",") if k.strip()]
+    seo_report = analyze_keyword_density(content, raw_kws)
+    readability_report = analyze_readability(content)
+    return {
+        "seo_report": seo_report,
+        "readability_report": readability_report,
+    }
