@@ -101,3 +101,23 @@ def quality_review(state: BlogState) -> Dict[str, Any]:
         "seo_report": seo_report,
         "readability_report": readability_report,
     }
+
+
+
+def human_feedback(state: BlogState) -> Dict[str, Any]:
+    """Checkpoint node incrementing revision counter during outline review."""
+    current_revisions = int(state.get("revision_count") or 0)
+    feedback = (state.get("human_analyst_feedback") or "").strip().lower()
+    if feedback != "approve":
+        current_revisions += 1
+    return {"revision_count": current_revisions}
+
+
+def route_after_feedback(state: BlogState) -> str:
+    """Route to drafting when approved or when max revision limit is reached."""
+    feedback = (state.get("human_analyst_feedback") or "").strip().lower()
+    revisions = int(state.get("revision_count") or 0)
+    max_rev = get_settings().max_revision_loops
+    if feedback in ("", "approve") or revisions >= max_rev:
+        return "generate_blog"
+    return "generate_outline"
