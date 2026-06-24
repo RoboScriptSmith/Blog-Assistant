@@ -118,6 +118,6 @@ def route_after_feedback(state: BlogState) -> str:
     feedback = (state.get("human_analyst_feedback") or "").strip().lower()
     revisions = int(state.get("revision_count") or 0)
     max_rev = get_settings().max_revision_loops
-    if feedback in ("", "approve") or revisions >= max_rev:
+    if feedback in ("approve", "yes") or revisions >= max_rev:
         return "generate_blog"
     return "generate_outline"
