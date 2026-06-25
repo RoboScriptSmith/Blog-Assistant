@@ -135,4 +135,8 @@ def assemble_document(state: BlogState) -> Dict[str, Any]:
         parts.append(problem)
     if body:
         parts.append(body)
+    if state.get("keywords"):
+        kws = ", ".join(k.strip() for k in state["keywords"].split(",") if k.strip())
+        if kws:
+            parts.append(f"---\n\n*Tags: {kws}*")
     return {"final_markdown": "\n\n".join(parts).strip() + "\n"}
