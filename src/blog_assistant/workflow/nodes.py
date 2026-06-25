@@ -121,3 +121,18 @@ def route_after_feedback(state: BlogState) -> str:
     if feedback in ("approve", "yes") or revisions >= max_rev:
         return "generate_blog"
     return "generate_outline"
+
+
+
+def assemble_document(state: BlogState) -> Dict[str, Any]:
+    """Assemble the final Markdown article with H1 title and problem intro."""
+    topic = (state.get("topic") or "Untitled Post").strip()
+    problem = (state.get("problem") or "").strip()
+    body = (state.get("blog_info") or "").strip()
+
+    parts = [f"# {topic}"]
+    if problem:
+        parts.append(problem)
+    if body:
+        parts.append(body)
+    return {"final_markdown": "\n\n".join(parts).strip() + "\n"}
