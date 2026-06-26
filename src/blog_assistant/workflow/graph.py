@@ -53,4 +53,26 @@ def build_workflow(
     return graph.compile(**compile_kwargs)
 
 
+def run_blog_pipeline(
+    topic: str,
+    keywords: str = "",
+    tone: str = "technical",
+    audience: str = "",
+    target_word_count: int = 1400,
+    llm_factory: Optional[LLMFactory] = None,
+) -> BlogState:
+    """Execute the full blog authoring pipeline synchronously without manual interrupts."""
+    compiled = build_workflow(llm_factory=llm_factory, use_checkpointer=False, interrupt_for_human=False)
+    initial_state: BlogState = {
+        "topic": topic,
+        "keywords": keywords,
+        "tone": tone,
+        "audience": audience,
+        "target_word_count": target_word_count,
+        "human_analyst_feedback": "approve",
+        "revision_count": 0,
+    }
+    return compiled.invoke(initial_state)
+
+
 app = build_workflow(use_checkpointer=True, interrupt_for_human=True)
