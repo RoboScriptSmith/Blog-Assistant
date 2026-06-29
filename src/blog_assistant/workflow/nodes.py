@@ -58,6 +58,8 @@ def generate_outline(state: BlogState, llm_factory: Optional[LLMFactory] = None)
 
 
 def generate_blog(state: BlogState, llm_factory: Optional[LLMFactory] = None) -> Dict[str, Any]:
+    if not (state.get("topic") or state.get("frame") or "").strip():
+        raise InvalidInputError("Either topic or outline frame is required.")
     """Draft each parsed outline section sequentially."""
     frame = state.get("frame", "")
     sections = state.get("sections") or parse_outline(frame)
