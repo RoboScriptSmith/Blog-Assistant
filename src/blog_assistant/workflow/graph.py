@@ -47,7 +47,7 @@ def build_workflow(
     compile_kwargs: Dict[str, Any] = {}
     if use_checkpointer:
         compile_kwargs["checkpointer"] = MemorySaver()
-    if interrupt_for_human:
+    if interrupt_for_human and use_checkpointer:
         compile_kwargs["interrupt_before"] = ["human_feedback"]
 
     return graph.compile(**compile_kwargs)
