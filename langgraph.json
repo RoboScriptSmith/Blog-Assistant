@@ -1,10 +1,9 @@
 {
-    "dockerfile_lines": [],
-    "graphs": {
-      "Blog Assistant8": "./content_assistance/assistance.py:app"
-    },
-    "env": "./.env",
-    "python_version": "3.11",
-    "dependencies": ["."]
-  }
-  
+  "dockerfile_lines": [],
+  "graphs": {
+    "blog_assistant": "./src/blog_assistant/workflow/graph.py:app"
+  },
+  "env": "./.env",
+  "python_version": "3.11",
+  "dependencies": ["."]
+}
