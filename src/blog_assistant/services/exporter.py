@@ -61,3 +61,22 @@ class BlogExporter:
             "</head>\n<body>\n  <article>\n    "
             f"{body_html}\n  </article>\n</body>\n</html>\n"
         )
+
+
+    @staticmethod
+    def to_json(
+        title: str,
+        content: str,
+        seo_report: Optional[Dict[str, object]] = None,
+        readability_report: Optional[Dict[str, object]] = None,
+    ) -> str:
+        """Serialize article and quality analytics as formatted JSON."""
+        payload = {
+            "title": title,
+            "slug": slugify(title),
+            "meta_description": generate_meta_description(content),
+            "content": content,
+            "seo": seo_report or {},
+            "readability": readability_report or {},
+        }
+        return json.dumps(payload, indent=2)
