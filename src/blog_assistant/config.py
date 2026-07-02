@@ -17,6 +17,7 @@ class Settings:
     max_tokens: int = 2048
     max_revision_loops: int = 3
     brand_context_path: str = "data/brand_context.md"
+    export_dir: str = "exports"
     log_level: str = "INFO"
 
 
@@ -29,5 +30,6 @@ def get_settings() -> Settings:
         max_tokens=int(os.getenv("BLOG_MAX_TOKENS", "2048")),
         max_revision_loops=int(os.getenv("BLOG_MAX_REVISIONS", "3")),
         brand_context_path=os.getenv("BRAND_CONTEXT_PATH", "data/brand_context.md"),
+        export_dir=os.getenv("EXPORT_DIR", "exports"),
         log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
     )
