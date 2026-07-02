@@ -80,3 +80,30 @@ class BlogExporter:
             "readability": readability_report or {},
         }
         return json.dumps(payload, indent=2)
+
+
+    @classmethod
+    def export_to_file(
+        cls,
+        output_dir: str,
+        title: str,
+        content: str,
+        fmt: str = "md",
+        keywords: Optional[List[str]] = None,
+    ) -> str:
+        """Write formatted article to output_dir using a safe slug filename."""
+        normalized = (fmt or "md").strip().lower()
+        if normalized not in ("md", "html", "json"):
+            raise ExportError(f"Unsupported export format: {fmt}")
+        os.makedirs(output_dir, exist_ok=True)
+        filename = f"{slugify(title)}.{normalized}"
+        out_path = os.path.join(output_dir, filename)
+        if normalized == "md":
+            rendered = cls.to_markdown(title, content, keywords=keywords)
+        elif normalized == "html":
+            rendered = cls.to_html(title, content)
+        else:
+            rendered = cls.to_json(title, content)
+        with open(out_path, "w", encoding="utf-8") as f:
+            f.write(rendered)
+        return out_path
