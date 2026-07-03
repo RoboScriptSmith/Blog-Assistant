@@ -31,3 +31,30 @@ class GenerateBlogResponse(BaseModel):
     markdown: str
     seo: Dict[str, object]
     readability: Dict[str, object]
+
+
+
+class OutlineRequest(BaseModel):
+    """Payload to generate only a Table of Contents outline."""
+
+    topic: str = Field(..., min_length=3, max_length=240)
+    keywords: List[str] = Field(default_factory=list)
+    tone: Literal["technical", "executive", "tutorial", "conversational"] = "technical"
+    audience: Optional[str] = None
+
+
+class AnalyzeRequest(BaseModel):
+    """Payload to audit existing markdown content for SEO and readability."""
+
+    content: str = Field(..., min_length=10)
+    keywords: List[str] = Field(default_factory=list)
+
+
+class ExportRequest(BaseModel):
+    """Payload to render an article into md, html, or json."""
+
+    title: str = Field(..., min_length=2, max_length=240)
+    content: str = Field(..., min_length=10)
+    format: Literal["md", "html", "json"] = "md"
+    keywords: List[str] = Field(default_factory=list)
+    tone: str = "technical"
