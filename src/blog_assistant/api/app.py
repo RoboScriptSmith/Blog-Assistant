@@ -1,6 +1,8 @@
 """FastAPI application factory for Blog-Assistant."""
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from src.blog_assistant.exceptions import BlogAssistantError
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.blog_assistant.config import get_settings
@@ -24,6 +26,13 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    @application.exception_handler(BlogAssistantError)
+    async def domain_error_handler(request: Request, exc: BlogAssistantError):
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"error": exc.code, "detail": exc.message},
+        )
+
     return application
 
 
