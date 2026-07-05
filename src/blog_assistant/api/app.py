@@ -1,5 +1,6 @@
 """FastAPI application factory for Blog-Assistant."""
 
+import time
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from src.blog_assistant.exceptions import BlogAssistantError
@@ -26,6 +27,13 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    @application.middleware("http")
+    async def add_timing_header(request: Request, call_next):
+        t0 = time.perf_counter()
+        response = await call_next(request)
+        response.headers["X-Process-Time"] = f"{(time.perf_counter() - t0) * 1000:.2f}ms"
+        return response
+
     @application.exception_handler(BlogAssistantError)
     async def domain_error_handler(request: Request, exc: BlogAssistantError):
         return JSONResponse(
