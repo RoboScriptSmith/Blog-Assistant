@@ -6,10 +6,12 @@ from fastapi import APIRouter
 from src.blog_assistant.prompts import TONE_PRESETS
 from src.blog_assistant.schemas import (
     AnalyzeRequest,
+    ExportRequest,
     GenerateBlogRequest,
     GenerateBlogResponse,
     OutlineRequest,
 )
+from src.blog_assistant.services import BlogExporter
 from src.blog_assistant.tools import (
     analyze_keyword_density,
     analyze_readability,
@@ -94,3 +96,22 @@ async def generate_blog_post(payload: GenerateBlogRequest):
         seo=result.get("seo_report", {}),
         readability=result.get("readability_report", {}),
     )
+
+
+
+@router.post("/export")
+async def export_article(payload: ExportRequest):
+    """Render an article into Markdown frontmatter, HTML, or JSON."""
+    if payload.format == "md":
+        rendered = BlogExporter.to_markdown(
+            payload.title, payload.content, keywords=payload.keywords, tone=payload.tone
+        )
+    elif payload.format == "html":
+        rendered = BlogExporter.to_html(payload.title, payload.content)
+    else:
+        rendered = BlogExporter.to_json(payload.title, payload.content)
+    return {
+        "format": payload.format,
+        "filename": f"{slugify(payload.title)}.{payload.format}",
+        "content": rendered,
+    }
