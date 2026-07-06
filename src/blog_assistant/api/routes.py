@@ -4,6 +4,8 @@ from datetime import datetime, timezone
 from fastapi import APIRouter
 
 from src.blog_assistant.prompts import TONE_PRESETS
+from src.blog_assistant.schemas import AnalyzeRequest
+from src.blog_assistant.tools import analyze_keyword_density, analyze_readability
 
 router = APIRouter(prefix="/api/v1", tags=["blog-assistant"])
 
@@ -31,3 +33,12 @@ async def list_tone_presets():
             for p in TONE_PRESETS.values()
         ]
     }
+
+
+
+@router.post("/analyze")
+async def analyze_content(payload: AnalyzeRequest):
+    """Audit markdown content for SEO keyword density and readability."""
+    seo = analyze_keyword_density(payload.content, payload.keywords)
+    readability = analyze_readability(payload.content)
+    return {"seo": seo, "readability": readability}
