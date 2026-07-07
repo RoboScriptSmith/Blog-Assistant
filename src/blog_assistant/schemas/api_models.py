@@ -49,6 +49,13 @@ class AnalyzeRequest(BaseModel):
     content: str = Field(..., min_length=10)
     keywords: List[str] = Field(default_factory=list)
 
+    @field_validator("content")
+    @classmethod
+    def content_not_blank(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("Content must not be blank")
+        return v
+
 
 class ExportRequest(BaseModel):
     """Payload to render an article into md, html, or json."""
