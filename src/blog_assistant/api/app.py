@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from src.blog_assistant.exceptions import BlogAssistantError
 from fastapi.middleware.cors import CORSMiddleware
 
+from src.blog_assistant.api.routes import router as v1_router
 from src.blog_assistant.config import get_settings
 from src.blog_assistant.logging_config import configure_logging
 
@@ -40,6 +41,12 @@ def create_app() -> FastAPI:
             status_code=exc.status_code,
             content={"error": exc.code, "detail": exc.message},
         )
+
+    application.include_router(v1_router)
+
+    @application.get("/")
+    async def root():
+        return {"name": "Blog-Assistant API", "docs": "/docs", "health": "/api/v1/health"}
 
     return application
 
