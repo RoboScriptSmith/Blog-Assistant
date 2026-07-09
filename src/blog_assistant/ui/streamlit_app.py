@@ -22,7 +22,9 @@ def render_app() -> None:
         word_count = st.slider("Target Word Count", min_value=600, max_value=3500, value=1400, step=100)
         generate_btn = st.button("Generate Article", type="primary")
 
-    if generate_btn and topic.strip():
+    if generate_btn and not topic.strip():
+        st.warning("Please enter a blog topic before generating.")
+    elif generate_btn and topic.strip():
         with st.spinner("Generating structured article..."):
             result = run_blog_pipeline(topic=topic.strip(), keywords=keywords, tone=tone, audience=audience, target_word_count=word_count)
         st.subheader("Outline")
