@@ -30,7 +30,26 @@ def render_app() -> None:
         st.subheader("Outline")
         st.markdown(result.get("frame", ""))
         st.subheader("Drafted Article")
-        st.markdown(result.get("final_markdown", ""))
+        md_text = result.get("final_markdown", "")
+        st.markdown(md_text)
+
+        readability = result.get("readability_report", {})
+        cols = st.columns(3)
+        cols[0].metric("Word Count", readability.get("word_count", 0))
+        cols[1].metric("Reading Time", f"{readability.get('reading_time_minutes', 0)} min")
+        cols[2].metric("Flesch Score", readability.get("flesch_reading_ease", 0.0))
+
+        kw_list = [k.strip() for k in keywords.split(",") if k.strip()]
+        st.download_button(
+            "Download Markdown",
+            data=BlogExporter.to_markdown(topic, md_text, keywords=kw_list, tone=tone),
+            file_name=f"{slugify(topic)}.md",
+        )
+        st.download_button(
+            "Download HTML",
+            data=BlogExporter.to_html(topic, md_text),
+            file_name=f"{slugify(topic)}.html",
+        )
 
 
 if __name__ == "__main__":
