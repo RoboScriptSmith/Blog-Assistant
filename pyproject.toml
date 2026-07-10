@@ -21,5 +21,8 @@ dependencies = [
     "uvicorn>=0.32.0",
 ]
 
+[project.scripts]
+blog-assistant = "blog_assistant.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
