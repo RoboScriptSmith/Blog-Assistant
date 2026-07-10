@@ -6,7 +6,9 @@ import sys
 from typing import List, Optional
 
 from src.blog_assistant.prompts import TONE_PRESETS
+from src.blog_assistant.services import BlogExporter
 from src.blog_assistant.tools import analyze_keyword_density, analyze_readability
+from src.blog_assistant.workflow import run_blog_pipeline
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -22,6 +24,12 @@ def build_parser() -> argparse.ArgumentParser:
     serve_p = sub.add_parser("serve", help="Run the FastAPI backend server")
     serve_p.add_argument("--host", default="0.0.0.0")
     serve_p.add_argument("--port", type=int, default=8000)
+    gen_p = sub.add_parser("generate", help="Generate and export a new blog post")
+    gen_p.add_argument("topic", help="Article topic")
+    gen_p.add_argument("--keywords", default="", help="Comma-separated keywords")
+    gen_p.add_argument("--tone", default="technical", choices=list(TONE_PRESETS.keys()))
+    gen_p.add_argument("--out-dir", default="exports")
+    gen_p.add_argument("--format", default="md", choices=["md", "html", "json"])
     return parser
 
 
@@ -43,6 +51,19 @@ def main(argv: Optional[List[str]] = None) -> int:
             "readability": analyze_readability(text),
         }
         print(json.dumps(report, indent=2))
+        return 0
+
+    if args.command == "generate":
+        result = run_blog_pipeline(topic=args.topic, keywords=args.keywords, tone=args.tone)
+        kw_list = [k.strip() for k in args.keywords.split(",") if k.strip()]
+        out_path = BlogExporter.export_to_file(
+            output_dir=args.out_dir,
+            title=args.topic,
+            content=result.get("final_markdown", ""),
+            fmt=args.format,
+            keywords=kw_list,
+        )
+        print(f"Exported article to: {out_path}")
         return 0
 
     if args.command == "serve":
