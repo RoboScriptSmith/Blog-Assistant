@@ -6,6 +6,7 @@ import sys
 from typing import List, Optional
 
 from src.blog_assistant.prompts import TONE_PRESETS
+from src.blog_assistant.exceptions import BlogAssistantError
 from src.blog_assistant.services import BlogExporter
 from src.blog_assistant.tools import analyze_keyword_density, analyze_readability
 from src.blog_assistant.workflow import run_blog_pipeline
@@ -54,7 +55,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     if args.command == "generate":
-        result = run_blog_pipeline(topic=args.topic, keywords=args.keywords, tone=args.tone)
+        try:
+            result = run_blog_pipeline(topic=args.topic, keywords=args.keywords, tone=args.tone)
+        except BlogAssistantError as exc:
+            print(f"Error [{exc.code}]: {exc.message}", file=sys.stderr)
+            return 2
         kw_list = [k.strip() for k in args.keywords.split(",") if k.strip()]
         out_path = BlogExporter.export_to_file(
             output_dir=args.out_dir,
