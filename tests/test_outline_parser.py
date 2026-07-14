@@ -21,5 +21,14 @@ class TestOutlineParser(unittest.TestCase):
         self.assertEqual(list(parsed.keys()), ["Intro", "Implementation"])
 
 
+    def test_numbered_fallback_and_empty_input(self):
+        self.assertEqual(parse_outline(""), {})
+        numbered = "1. **Background**\n- Context\n2. Solution\n- Pattern"
+        sections = extract_outline_sections(numbered)
+        self.assertEqual(len(sections), 2)
+        self.assertEqual(sections[0].title, "Background")
+        self.assertEqual(sections[0].subsections, ["Context"])
+
+
 if __name__ == "__main__":
     unittest.main()
