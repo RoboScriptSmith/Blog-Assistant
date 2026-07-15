@@ -1,0 +1,20 @@
+import unittest
+
+from src.blog_assistant.tools.keyword_analyzer import (
+    analyze_keyword_density,
+    count_headings_with_keywords,
+    count_keywords,
+)
+
+
+class TestKeywordAnalyzer(unittest.TestCase):
+    def test_keyword_counts_and_density(self):
+        text = "LangGraph powers stateful agents. LangGraph workflows simplify orchestration across agents."
+        report = analyze_keyword_density(text, ["LangGraph", "agents"], min_pct=5.0, max_pct=30.0)
+        self.assertEqual(report["keyword_counts"]["LangGraph"], 2)
+        self.assertEqual(report["keyword_counts"]["agents"], 2)
+        self.assertTrue(report["in_target_range"]["LangGraph"])
+
+
+if __name__ == "__main__":
+    unittest.main()
