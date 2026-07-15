@@ -16,5 +16,12 @@ class TestKeywordAnalyzer(unittest.TestCase):
         self.assertTrue(report["in_target_range"]["LangGraph"])
 
 
+    def test_phrase_matching_and_heading_coverage(self):
+        text = "# Building AI Agents\nAI agents coordinate tool calls.\n## Deploying AI Agents\nScale safely."
+        counts = count_keywords(text, ["AI agents"])
+        self.assertEqual(counts["AI agents"], 3)
+        self.assertEqual(count_headings_with_keywords(text, ["AI agents"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
