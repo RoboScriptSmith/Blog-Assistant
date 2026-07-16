@@ -18,5 +18,11 @@ class TestReadability(unittest.TestCase):
         self.assertGreater(summary["flesch_reading_ease"], 0.0)
 
 
+    def test_empty_and_punctuation_only_safe(self):
+        self.assertEqual(count_words(""), 0)
+        self.assertEqual(estimate_reading_time_minutes(0), 0)
+        self.assertEqual(flesch_reading_ease("... !!! ???"), 0.0)
+
+
 if __name__ == "__main__":
     unittest.main()
