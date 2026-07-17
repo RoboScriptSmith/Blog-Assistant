@@ -1,0 +1,25 @@
+import json
+import os
+import tempfile
+import unittest
+
+from src.blog_assistant.exceptions import ExportError
+from src.blog_assistant.services.exporter import BlogExporter
+
+
+class TestBlogExporter(unittest.TestCase):
+    def test_markdown_html_json_formats(self):
+        md = BlogExporter.to_markdown("Test Post", "# Test Post\n\nBody text.", keywords=["AI"])
+        self.assertIn('slug: "test-post"', md)
+        self.assertIn('tags: ["ai"]', md)
+
+        html_out = BlogExporter.to_html("Test Post", "# Test Post\n\nBody text.")
+        self.assertIn("<h1>Test Post</h1>", html_out)
+        self.assertIn("<p>Body text.</p>", html_out)
+
+        parsed = json.loads(BlogExporter.to_json("Test Post", "Body text."))
+        self.assertEqual(parsed["slug"], "test-post")
+
+
+if __name__ == "__main__":
+    unittest.main()
