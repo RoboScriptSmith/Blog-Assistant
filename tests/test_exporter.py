@@ -21,5 +21,15 @@ class TestBlogExporter(unittest.TestCase):
         self.assertEqual(parsed["slug"], "test-post")
 
 
+    def test_export_to_file_and_invalid_format(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = BlogExporter.export_to_file(tmp, "My Guide!", "# My Guide!\n\nHello", fmt="md")
+            self.assertTrue(os.path.exists(path))
+            self.assertTrue(path.endswith("my-guide.md"))
+
+            with self.assertRaises(ExportError):
+                BlogExporter.export_to_file(tmp, "My Guide", "Hello", fmt="docx")
+
+
 if __name__ == "__main__":
     unittest.main()
