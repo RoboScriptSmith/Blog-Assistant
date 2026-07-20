@@ -31,5 +31,14 @@ class TestWorkflowNodes(unittest.TestCase):
         self.assertIn("*Tags: LangGraph*", doc["final_markdown"])
 
 
+    def test_empty_topic_raises_and_revision_cap_routes_forward(self):
+        with self.assertRaises(InvalidInputError):
+            generate_problem({"topic": "   "})
+
+        self.assertEqual(route_after_feedback({"human_analyst_feedback": "revise", "revision_count": 1}), "generate_outline")
+        self.assertEqual(route_after_feedback({"human_analyst_feedback": "revise", "revision_count": 3}), "generate_blog")
+        self.assertEqual(route_after_feedback({"human_analyst_feedback": "approve", "revision_count": 0}), "generate_blog")
+
+
 if __name__ == "__main__":
     unittest.main()
