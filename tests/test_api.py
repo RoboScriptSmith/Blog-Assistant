@@ -66,5 +66,17 @@ class TestBlogAssistantAPI(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(exp.json()["filename"], "fastapi-patterns.html")
 
 
+    async def test_validation_rejects_blank_topic_and_invalid_export_format(self):
+        async with httpx.AsyncClient(transport=self.transport, base_url="http://test") as client:
+            r1 = await client.post("/api/v1/generate", json={"topic": "   "})
+            self.assertEqual(r1.status_code, 422)
+
+            r2 = await client.post(
+                "/api/v1/export",
+                json={"title": "Test", "content": "Valid content body", "format": "pdf"},
+            )
+            self.assertEqual(r2.status_code, 422)
+
+
 if __name__ == "__main__":
     unittest.main()
