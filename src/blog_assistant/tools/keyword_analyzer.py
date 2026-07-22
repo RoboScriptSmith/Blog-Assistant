@@ -6,7 +6,7 @@ from typing import Dict, List
 
 def tokenize_words(text: str) -> List[str]:
     """Extract lowercase word tokens from markdown/plain text."""
-    return re.findall(r"[A-Za-z0-9']+", (text or "").lower())
+    return re.findall(r"[A-Za-z0-9'-]+", (text or "").lower())
 
 
 def count_keywords(text: str, keywords: List[str]) -> Dict[str, int]:
