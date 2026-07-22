@@ -23,5 +23,11 @@ class TestKeywordAnalyzer(unittest.TestCase):
         self.assertEqual(count_headings_with_keywords(text, ["AI agents"]), 2)
 
 
+    def test_hyphenated_keyword_density(self):
+        text = "Zero-trust architectures enforce zero-trust verification."
+        rep = analyze_keyword_density(text, ["zero-trust"], min_pct=10.0, max_pct=50.0)
+        self.assertEqual(rep["keyword_counts"]["zero-trust"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()
