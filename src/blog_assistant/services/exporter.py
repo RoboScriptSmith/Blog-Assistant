@@ -47,17 +47,17 @@ class BlogExporter:
             if not stripped:
                 continue
             if stripped.startswith("# "):
-                paragraphs.append(f"<h1>{stripped[2:].strip()}</h1>")
+                paragraphs.append(f"<h1>{html.escape(stripped[2:].strip())}</h1>")
             elif stripped.startswith("## "):
-                paragraphs.append(f"<h2>{stripped[3:].strip()}</h2>")
+                paragraphs.append(f"<h2>{html.escape(stripped[3:].strip())}</h2>")
             elif stripped.startswith("### "):
-                paragraphs.append(f"<h3>{stripped[4:].strip()}</h3>")
+                paragraphs.append(f"<h3>{html.escape(stripped[4:].strip())}</h3>")
             else:
-                paragraphs.append(f"<p>{stripped}</p>")
+                paragraphs.append(f"<p>{html.escape(stripped)}</p>")
         body_html = "\n    ".join(paragraphs)
         return (
             "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
-            f"  <meta charset=\"UTF-8\" />\n  <title>{title}</title>\n"
+            f"  <meta charset=\"UTF-8\" />\n  <title>{html.escape(title)}</title>\n"
             "</head>\n<body>\n  <article>\n    "
             f"{body_html}\n  </article>\n</body>\n</html>\n"
         )
