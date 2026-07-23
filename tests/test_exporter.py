@@ -31,5 +31,11 @@ class TestBlogExporter(unittest.TestCase):
                 BlogExporter.export_to_file(tmp, "My Guide", "Hello", fmt="docx")
 
 
+    def test_html_export_escapes_script_tags(self):
+        rendered = BlogExporter.to_html("<script>x</script>", "<script>alert(1)</script>")
+        self.assertNotIn("<script>", rendered)
+        self.assertIn("&lt;script&gt;", rendered)
+
+
 if __name__ == "__main__":
     unittest.main()
