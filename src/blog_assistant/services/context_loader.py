@@ -2,6 +2,7 @@
 
 import os
 from functools import lru_cache
+from typing import Optional
 
 
 class ContextLoader:
@@ -10,7 +11,7 @@ class ContextLoader:
     def __init__(self, path: str = "data/brand_context.md"):
         self.path = path
 
-    def load(self, max_chars: int | None = None) -> str:
+    def load(self, max_chars: Optional[int] = None) -> str:
         """Load context file content, optionally truncated cleanly."""
         if not self.path or not os.path.exists(self.path):
             return ""
@@ -25,6 +26,6 @@ class ContextLoader:
 
 
 @lru_cache(maxsize=8)
-def load_cached_context(path: str, max_chars: int | None = None) -> str:
+def load_cached_context(path: str, max_chars: Optional[int] = None) -> str:
     """Cached helper for repeated context lookups."""
     return ContextLoader(path).load(max_chars=max_chars)
