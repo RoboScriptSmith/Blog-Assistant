@@ -14,5 +14,12 @@ class TestConfig(unittest.TestCase):
             self.assertAlmostEqual(cfg.temperature, 0.3)
 
 
+    def test_numeric_bounds_clamped(self):
+        with patch.dict(os.environ, {"BLOG_TEMPERATURE": "5.0", "BLOG_MAX_TOKENS": "10"}, clear=False):
+            cfg = get_settings()
+            self.assertEqual(cfg.temperature, 2.0)
+            self.assertEqual(cfg.max_tokens, 64)
+
+
 if __name__ == "__main__":
     unittest.main()
