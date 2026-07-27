@@ -29,6 +29,7 @@ class TestBlogAssistantAPI(unittest.IsolatedAsyncioTestCase):
             )
             self.assertEqual(res.status_code, 200)
             self.assertEqual(res.json()["seo"]["keyword_counts"]["FastAPI"], 2)
+            self.assertIn("meta_description", res.json())
 
 
     async def test_outline_generate_and_export_endpoints(self):
