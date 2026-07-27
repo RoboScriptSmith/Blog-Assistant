@@ -15,6 +15,7 @@ from src.blog_assistant.services import BlogExporter
 from src.blog_assistant.tools import (
     analyze_keyword_density,
     analyze_readability,
+    generate_meta_description,
     slugify,
 )
 from src.blog_assistant.workflow import generate_outline, generate_problem, run_blog_pipeline
@@ -53,7 +54,11 @@ async def analyze_content(payload: AnalyzeRequest):
     """Audit markdown content for SEO keyword density and readability."""
     seo = analyze_keyword_density(payload.content, payload.keywords)
     readability = analyze_readability(payload.content)
-    return {"seo": seo, "readability": readability}
+    return {
+        "seo": seo,
+        "readability": readability,
+        "meta_description": generate_meta_description(payload.content),
+    }
 
 
 
