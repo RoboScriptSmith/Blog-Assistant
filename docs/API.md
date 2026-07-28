@@ -17,7 +17,7 @@ Generates a problem statement and parsed Table of Contents sections.
 Executes the full workflow and returns Markdown along with SEO and readability metrics.
 
 ### `POST /analyze`
-Audits arbitrary Markdown content against target keywords.
+Audits arbitrary Markdown content against target keywords and returns SEO density, readability grade, and a suggested meta description.
 
 ### `POST /export`
 Renders content into YAML-frontmatter Markdown (`md`), semantic `html`, or `json`.
