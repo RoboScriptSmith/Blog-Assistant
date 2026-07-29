@@ -19,7 +19,7 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title="Blog-Assistant API",
         description="LangGraph-powered AI blog authoring, SEO audit, and export service",
-        version="0.9.0",
+        version="1.0.0",
     )
     application.add_middleware(
         CORSMiddleware,
